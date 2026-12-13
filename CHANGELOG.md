@@ -2,6 +2,45 @@
 
 本日志记录这套工作流为什么变化，而不只记录文件变化。每条版本保留实践证据、用户决策、规则改动、未采用方案和验证边界，供后续迭代回看。
 
+## v0.12.1：恢复团队既有文档规范的完整优先级
+
+**日期**：2026-12-14
+
+### 改动来源
+
+用户补充强调：已有完整项目文档沉淀规范的团队项目，必须遵循团队现有体系。核对发现，这正是 v0.3 已确认的“角色 + 解析顺序”原则，但 v0.12 在若干执行 Skill 中直接写入 active 路径、单文档和物理归档，使原则在执行层出现歧义。本次是对该退化的修正，不新增另一套团队 / 个人分支流程。
+
+### 修正内容
+
+- **完整优先级**：当前用户明确指令 → 项目 `AGENTS.md` 与团队已有完整文档规范 → Artisan 默认模板。事实入口、功能交付载体、目录命名、文档拆分、研究材料位置、完成处置和归档方式均按此解析。
+- **只映射角色，不另建体系**：团队已有完整规范时，不复制 PROJECT_MAP、FEATURE、slices、evidence 或 archive，不强制单文件、仓外探索和物理归档；Artisan 只补交付门禁与缺失职责。
+- **完成处置服从项目**：团队将 Spec 作为现行活文档时继续按原角色维护，不错误归档；只有项目未约定完成方式时，才默认移动整个功能目录到 `docs/archive/features/`。
+- **执行层同步**：需求、方案、原型、切片、验收、收尾和学习笔记的读取与写入均先引用项目角色载体，Artisan 路径只作为无约定项目的默认值。
+- **事实入口防重**：项目已有事实入口时直接沿用，不因 `PROJECT_MAP.md` 缺失而自动另建。
+
+### 同步修改的载体
+
+- `skills/deliver-feature/SKILL.md`
+- `skills/define-feature/SKILL.md`
+- `skills/plan-and-decide/SKILL.md`
+- `skills/build-slice/SKILL.md`
+- `skills/evidence-verifier/SKILL.md`
+- `skills/delivery-retro/SKILL.md`
+- `skills/prototype-ui/SKILL.md`
+- `skills/tech-mentor/SKILL.md`
+- `skills/deliver-feature/references/FEATURE.md`
+- `skills/deliver-feature/references/PROJECT_AGENTS.md`
+- `skills/deliver-feature/references/PROJECT_MAP.md`
+- `README.md`
+- 本日志
+
+### 验证记录与边界
+
+- **通过**：9 个 Skill 元信息、16 个现行 Markdown 文件、代码块、本地链接和安装同步检查通过；旧 SPEC/PLAN 模板引用仍只出现在历史日志。
+- **通过**：团队自定义多文档与现行 Spec 情景演练中，没有创建 PROJECT_MAP、active 或 archive，团队现行 Spec 保持原路径并完成回写。
+- **通过**：无既有规范项目的默认“仓外探索 → active 单文档 → living doc 回写 → 物理归档”演练继续通过，临时目录均已清理。
+- **尚未进行**：未在真实团队项目执行角色映射与完整交付，首次实践需确认项目约定能否在一处声明后被各 Skill 一致继承。
+
 ## v0.12：仓外探索、单文档功能包与物理归档
 
 **日期**：2026-12-14
