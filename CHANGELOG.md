@@ -2,6 +2,53 @@
 
 本日志记录这套工作流为什么变化，而不只记录文件变化。每条版本保留实践证据、用户决策、规则改动、未采用方案和验证边界，供后续迭代回看。
 
+## v0.14：常驻减负、唯一主权去重与物理渐进披露
+
+**日期**：2026-12-14
+
+### 改动来源
+
+基于对 v0.13 全部 16 份现行文件的全量通读审计，暴露出体系自身与自身设计原则之间的结构反差：产品项目被严格要求 SSOT、渐进式披露与上下文干净，但 Artisan 规则库总量已膨胀至 ~110 KB，常驻项目根模板 `PROJECT_AGENTS.md` 达 14.5 KB，且同类条款在 4–10 个文件中反复拷贝（v0.12.1 动了 13 文件，v0.13 动了 14 文件），并潜伏了模板相对路径断链与全局路由缺位两处落地缺陷。本次在**不削弱任何质量门禁**的前提下做纯减法重构，完成后封板进入真实项目消融验证。
+
+### 改了什么、为什么
+
+- **`PROJECT_AGENTS.md` 常驻入口大瘦身**：从 14.5 KB 压至 ~2.7 KB（≤ 60 行），剥离各 Skill 的流程、状态机与细则复写，仅保留三层事实源与最小读取、4 桶角色映射表、任务路由与 5 条不可突破底线，降低每轮对话与子 Agent 的常驻 Token 税。
+- **建立体系内部唯一主权（Single Owner）并全量去重**：
+  - 团队规范兼容优先级与默认读取隔离 → 唯一归属项目根 `AGENTS.md`；
+  - 状态机、偏差三级边界与本地切片快照预授权 → 唯一归属 `deliver-feature/SKILL.md`；
+  - 事实下沉、先删后增、物理归档与检索忽略 → 唯一归属 `delivery-retro/SKILL.md`；
+  - 其余 7 个 Skill 删除大段重复防御句式，改为简洁指针引用。
+- **`FEATURE.md` 切片卡 18 字段 → 6 字段 + 物理外溢规则**：将切片共性策略收归 `共享执行约定` 与 `切片总览`，单切片卡只留 6 项本片独有字段；明确**凡派发给独立执行子 Agent 的切片，主会话直接落为 `slices/S<N>.md`**，把渐进披露从“指望模型跳读单文件”变为物理事实。
+- **修复 3 处落地缺陷**：
+  1. 移除独立 `skills/deliver-feature/references/RGIGNORE` 文件（修复复制到产品仓库后的 `../deliver-feature/references/RGIGNORE` 断链），改为在规则中直接内联 `docs/archive/**`，优先合并进通用 `.ignore` 或 `.cursorignore` / `.rgignore`。
+  2. 在 `global/AGENTS.md` 补齐 9 行 Artisan 任务路由，兑现 `README.md` 声明并将启动口令压为一句 `用 deliver-feature 交付：[想法]`。
+  3. 在 `global/AGENTS.md` 明确“具体项目规则与 Skill 显式声明的审批门禁优先于默认自主推进”，消除与 `delivery-retro` / `build-slice` 的字面冲突。
+- **保留未动**：`CANDIDATES.md` 观察区与 4 条预分析候选保持原样；所有质量门禁、三层验证、L1–L5 实证评审与审批红线 100% 保留。
+
+### 同步修改的载体
+
+- `global/AGENTS.md`
+- `skills/deliver-feature/references/PROJECT_AGENTS.md`
+- `skills/deliver-feature/references/PROJECT_MAP.md`
+- `skills/deliver-feature/references/FEATURE.md`
+- 移除 `skills/deliver-feature/references/RGIGNORE`
+- `skills/deliver-feature/SKILL.md`
+- `skills/define-feature/SKILL.md`
+- `skills/prototype-ui/SKILL.md`
+- `skills/plan-and-decide/SKILL.md`
+- `skills/interrogate/SKILL.md`
+- `skills/build-slice/SKILL.md`
+- `skills/evidence-verifier/SKILL.md`
+- `skills/delivery-retro/SKILL.md`
+- `skills/tech-mentor/SKILL.md`
+- `README.md`
+- 本日志
+
+### 验证记录与边界
+
+- **通过**：9 个 Skill frontmatter（`name` / `description`）与目录名一致；全部 16 个现行 Markdown 文件代码块闭合；零 `RGIGNORE` 断链残留；总规模较 v0.13 显著压薄（`PROJECT_AGENTS.md` 压缩 >80%）。
+- **下一步强制纪律（封板消融）**：禁止继续静态精雕规则。直接拿 2 个真实中大型功能跑完端到端闭环，再按真实摩擦与逃逸缺陷做反向消融删减。
+
 ## v0.13：阶段追加、机械过滤与事实下沉
 
 **日期**：2026-12-14
@@ -647,7 +694,7 @@
 - **通过**：先判断再行动、风险前置、全部切片施工包一次确认、全新子 Agent 接力、串并行条件、三层验证等关键规则均存在于对应执行文件。
 - **通过**：旧的“三次固定确认”“默认不逐片请求确认”“主会话连续实施全部切片”等规则已从现行执行文件清除。
 - **通过**：功能交付卡与项目模板的状态一致，模板引用、README 更新日志链接和本日志的沉淀章节完整。
-- **尚未进行**：真实多切片、多子 Agent 的完整开发与业务验收。本版本只能在真实项目中继续验证，不能仅凭文档检查宣称全流程通过。
+- **尚未进行**：真实多切片、多子 Agent 的完整开发与业务验收。本版本只能在真实项目中继续验证，不能仅凭文档检查宣称通过。
 
 ## v0.1：初始流程与用户级安装
 
